@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "autoApproveThreshold": {
+      "type": "number",
+      "default": 0.9,
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Nivel de confianza para aplicar cambios automáticamente"
+    },
+    "maxEvolutionsPerDay": {
+      "type": "number",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Máximo de evoluciones automáticas por día"
+    },
+    "focusMetrics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["win_rate", "profit_factor", "response_time", "tool_accuracy"]
+      },
+      "default": ["win_rate", "profit_factor", "response_time"],
+      "description": "Métricas a priorizar en análisis"
+    }
+  }
+}

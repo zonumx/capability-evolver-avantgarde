@@ -1,0 +1,87 @@
+{
+  "name": "capability-evolver-avantgarde",
+  "version": "1.0.0",
+  "description": "Evolucionador de capacidades para agentes de Avant Garde",
+  "author": "Avant Garde Trading",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "skills": [
+    {
+      "action": "analyze_agent",
+      "description": "Analiza el rendimiento de un agente específico",
+      "parameters": [
+        {
+          "name": "agentId",
+          "type": "string",
+          "required": true,
+          "description": "ID del agente a analizar"
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "enum": ["day", "week", "month", "all"],
+          "default": "week"
+        }
+      ],
+      "permissions": ["file:read", "skill:invoke"]
+    },
+    {
+      "action": "propose_evolution",
+      "description": "Genera una propuesta de mejora para un agente",
+      "parameters": [
+        {
+          "name": "agentId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "analysisId",
+          "type": "string",
+          "required": false,
+          "description": "ID del análisis previo (si se quiere basar en uno)"
+        }
+      ],
+      "permissions": ["file:read"]
+    },
+    {
+      "action": "apply_evolution",
+      "description": "Aplica una evolución propuesta (requiere aprobación)",
+      "parameters": [
+        {
+          "name": "proposalId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "approved",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "permissions": ["file:write", "agent:update"]
+    },
+    {
+      "action": "list_evolutions",
+      "description": "Lista el historial de evoluciones aplicadas",
+      "parameters": [
+        {
+          "name": "agentId",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "permissions": ["file:read"]
+    }
+  ],
+  "config": {
+    "schema": "config.schema.json"
+  },
+  "permissions": [
+    "file:read",
+    "file:write",
+    "skill:invoke",
+    "agent:update"
+  ]
+}
